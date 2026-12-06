@@ -24,6 +24,29 @@ app.get("/api/hello", function (req, res) {
   res.json({greeting: 'hello API'});
 });
 
+// Timestamp microservice endpoint
+app.get("/api/:date?", function (req, res) {
+  const { date } = req.params;
+  let parsedDate;
+
+  if (!date) {
+    parsedDate = new Date();
+  } else if (/^-?\d+$/.test(date)) {
+    parsedDate = new Date(Number(date));
+  } else {
+    parsedDate = new Date(date);
+  }
+
+  if (Number.isNaN(parsedDate.getTime())) {
+    return res.json({ error: "Invalid Date" });
+  }
+
+  return res.json({
+    unix: parsedDate.getTime(),
+    utc: parsedDate.toUTCString()
+  });
+});
+
 
 
 // Listen on port set in environment variable or default to 3000
